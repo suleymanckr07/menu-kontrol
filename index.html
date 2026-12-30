@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yönetim · Döner Köşesi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#A30C24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:200 900;font-display:swap;src:url(unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:200 900;font-display:swap;src:url(unbounded-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--r:#A30C24;--rd:#7D1A22;--y:#F2B81E;--bg:#FFF8F2;--card:#fff;--ink:#2b1a17;--mut:#7a6660;--line:#efdfd5;--ok:#1f8a4c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Unbounded,Inter,sans-serif;margin:0}
+h1{font-size:20px}h2{font-size:16px;margin-bottom:10px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+.top{position:sticky;top:0;z-index:5;background:var(--r);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px}
+.top h1{flex:1;font-size:16px}
+.top button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.muted{color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--y);border-color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;background:var(--r);color:#fff;cursor:pointer;text-decoration:none}
+.btn.s{background:#fff;color:var(--r);border:1px solid var(--line)}
+.btn.d{background:#fff;color:#b3261e;border:1px solid #f1c9c5}
+.btn.w{width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw b{font-size:18px}
+.toggle{position:relative;width:64px;height:36px;flex:none}
+.toggle input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.toggle span{position:absolute;inset:0;border-radius:99px;background:#d9c7bd;transition:.2s}
+.toggle span:after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.toggle input:checked+span{background:var(--ok)}
+.toggle input:checked+span:after{left:32px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.on{background:#e3f4ea;color:var(--ok)}.off{background:#fbe4e1;color:#b3261e}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;color:var(--ink)}
+.tabs button.act{background:var(--rd);color:#fff;border-color:var(--rd)}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.item:first-child{border-top:0}
+.item img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#f6e6d8;flex:none}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .p{font-size:14px;color:var(--mut)}
+.opt{display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin-bottom:6px}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:18px;color:#b3261e}
+.chk{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-weight:600;color:var(--ink);font-size:15px}
+.chk input{width:22px;height:22px;flex:none}
+.photo{display:flex;gap:12px;align-items:center}
+.photo img{width:96px;height:96px;border-radius:14px;object-fit:cover;background:#f6e6d8}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);display:none;gap:8px}
+.bar.show{display:flex}
+.bar .btn{flex:1}
+.sheet{position:fixed;inset:0;z-index:8;background:rgba(43,26,23,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none;max-width:90vw;text-align:center}
+.err{color:#b3261e;font-size:14px;margin-top:8px}
+.login{max-width:420px;margin:12vh auto 0;padding:0 16px}
+.login .logo{width:64px;height:64px;border-radius:18px;background:var(--r);display:grid;place-items:center;color:#fff;font-family:Unbounded,sans-serif;font-size:22px;margin-bottom:14px}
+.hide{display:none!important}
+details summary{cursor:pointer;color:var(--r);font-weight:600;font-size:14px}
+ol{padding-left:20px}ol li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<!-- Giriş -->
+<section id="login" class="login hide">
+ <div class="logo">DK</div>
+ <h1>Yönetim paneli</h1>
+ <p class="muted">Döner Köşesi sitesini buradan yönetirsin. Giriş için GitHub erişim anahtarını yapıştır. Anahtar sadece bu cihazda saklanır.</p>
+ <label for="tok">GitHub erişim anahtarı</label>
+ <input id="tok" type="password" autocomplete="current-password" placeholder="github_pat_…">
+ <div class="err hide" id="lerr"></div>
+ <p><button class="btn w" id="lgo" type="button">Giriş yap</button></p>
+ <details>
+  <summary>Anahtarı nasıl alırım?</summary>
+  <ol class="muted">
+   <li>github.com’a gir: sağ üstte profil fotoğrafı → <b>Settings</b>.</li>
+   <li>En altta <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+   <li>Ad: <b>menu-panel</b>. Süre: istediğin kadar (ör. 1 yıl).</li>
+   <li><b>Repository access</b>: <b>Only select repositories</b> → <b>menu-kontrol</b>.</li>
+   <li><b>Permissions</b> → <b>Contents</b>: <b>Read and write</b>.</li>
+   <li><b>Generate token</b> de, çıkan kodu kopyala ve buraya yapıştır.</li>
+  </ol>
+ </details>
+</section>
+
+<!-- Panel -->
+<div id="app" class="hide">
+ <div class="top"><h1>Döner Köşesi · Yönetim</h1><button id="reload" type="button">Yenile</button><button id="logout" type="button">Çıkış</button></div>
+ <div class="wrap">
+
+  <div class="box">
+   <div class="sw">
+    <div><div class="muted">Site durumu</div><b id="stTxt">…</b></div>
+    <label class="toggle" aria-label="Site açık"><input type="checkbox" id="acik"><span></span></label>
+   </div>
+   <div id="kapaliAyar" class="hide">
+    <label for="kb">Kapalıyken görünen başlık</label><input id="kb">
+    <label for="km">Kapalıyken görünen yazı</label><textarea id="km"></textarea>
+   </div>
+  </div>
+
+  <div class="box">
+   <label for="duyuru" style="margin-top:0">Üst şerit duyurusu (boş bırakırsan görünmez)</label>
+   <input id="duyuru" placeholder="Örn. 23:00'e kadar açığız">
+  </div>
+
+  <div class="box">
+   <div class="row" style="margin-bottom:8px"><h2 style="margin:0">Ürünler</h2><button class="btn s" id="add" type="button" style="flex:none">+ Ürün ekle</button></div>
+   <input id="q" type="search" placeholder="Ürün ara">
+   <div class="tabs" id="tabs" style="margin-top:10px"></div>
+   <div id="list"></div>
+  </div>
+
+  <div class="box">
+   <h2>Bağlantılar</h2>
+   <div class="links">
+    <a class="btn s" href="onizleme/" target="_blank" rel="noopener">Önizleme</a>
+    <a class="btn s" href="https://donerkosesi.github.io/menu/" target="_blank" rel="noopener">Canlı site</a>
+    <a class="btn s" href="admin.html" target="_blank" rel="noopener">Gelişmiş düzenleme</a>
+    <a class="btn s" href="https://github.com/suleymanckr07/menu-kontrol" target="_blank" rel="noopener">GitHub reposu</a>
+   </div>
+   <p class="muted">Kaydettiğin değişiklikler 1-2 dakika içinde sitede görünür.</p>
+  </div>
+ </div>
+</div>
+
+<div class="bar" id="bar"><button class="btn s" id="undo" type="button">Vazgeç</button><button class="btn" id="save" type="button">Kaydet</button></div>
+
+<!-- Ürün düzenleme -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+ <div class="in">
+  <div class="row"><h2 id="eTitle" style="margin:0">Ürün</h2><button class="btn s" id="eClose" type="button" style="flex:none">Kapat</button></div>
+  <div class="photo" style="margin-top:12px"><img id="ePic" alt=""><div><label class="btn s" style="margin:0">Fotoğraf değiştir<input id="eFile" type="file" accept="image/*" hidden></label><div class="muted" id="ePicNote" style="margin-top:6px"></div></div></div>
+  <label for="eAd">Ürün adı</label><input id="eAd">
+  <label for="eKat">Kategori</label><select id="eKat"></select>
+  <label for="eAcik">Açıklama</label><textarea id="eAcik"></textarea>
+  <label>Seçenekler ve fiyatlar (TL). Fiyatı boş bırakılan seçenek sitede görünmez.</label>
+  <div id="eOpts"></div>
+  <button class="btn s" id="eOptAdd" type="button">+ Seçenek ekle</button>
+  <label class="chk"><input type="checkbox" id="eAktif"> Sitede görünsün</label>
+  <label class="chk"><input type="checkbox" id="eTuk"> Tükendi</label>
+  <label class="chk"><input type="checkbox" id="eStar"> Öne çıkan</label>
+  <p class="row" style="margin-top:18px"><button class="btn d" id="eDel" type="button">Ürünü sil</button><button class="btn" id="eOk" type="button">Tamam</button></p>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const OWNER='suleymanckr07',REPO='menu-kontrol',BRANCH='main';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+const KEY='dk-panel-token';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isNum=v=>typeof v==='number'&&isFinite(v);
+const tl=n=>Number(n).toLocaleString('tr-TR')+' TL';
+const slug=s=>String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'urun';
+let token=null,F=null,Fsha=null,S=null,Ssha=null,orig='',cur=null,kat='hepsi';
+
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||2600)}
+const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+
+async function gh(path,opt){
+ const r=await fetch(API+path,Object.assign({cache:'no-store'},opt||{},{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}));
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;try{e.body=await r.json()}catch(_){}throw e}
+ return r.status===204?null:r.json();
+}
+async function readJson(p){const d=await gh('/contents/'+p+'?ref='+BRANCH+'&t='+Date.now());return [JSON.parse(b64d(d.content)),d.sha]}
+async function put(p,b64,sha,msg){return gh('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:b64,sha:sha||undefined,branch:BRANCH})})}
+
+/* giriş */
+async function tryLogin(t){
+ token=t;
+ const r=await gh('');
+ if(r.permissions&&r.permissions.push===false)throw Object.assign(new Error('nopush'),{status:403});
+ return r;
+}
+$('#lgo').onclick=async()=>{
+ const t=$('#tok').value.trim();const e=$('#lerr');e.classList.add('hide');
+ if(!t){e.textContent='Anahtarı yapıştır.';e.classList.remove('hide');return}
+ $('#lgo').disabled=true;
+ try{await tryLogin(t);try{localStorage.setItem(KEY,t)}catch(_){}$('#tok').value='';await start()}
+ catch(err){token=null;e.textContent=err.status===401?'Anahtar geçersiz ya da süresi dolmuş.':err.status===404||err.status===403?'Bu anahtarın menu-kontrol reposuna yazma izni yok. Contents: Read and write seçili olmalı.':'GitHub’a ulaşılamadı. İnternetini kontrol edip tekrar dene.';e.classList.remove('hide')}
+ $('#lgo').disabled=false;
+};
+$('#tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgo').click()});
+$('#logout').onclick=()=>{if(dirty()&&!confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?'))return;try{localStorage.removeItem(KEY)}catch(_){}token=null;F=null;showLogin()};
+$('#reload').onclick=()=>{if(dirty()&&!confirm('Kaydedilmemiş değişiklikler silinecek. Yenilensin mi?'))return;start()};
+function showLogin(){$('#app').classList.add('hide');$('#bar').classList.remove('show');$('#login').classList.remove('hide')}
+
+/* yükle */
+async function start(){
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');
+ $('#list').innerHTML='<p class="muted">Yükleniyor…</p>';
+ try{[[F,Fsha],[S,Ssha]]=await Promise.all([readJson('fiyatlar.json'),readJson('durum.json')])}
+ catch(err){if(err.status===401){try{localStorage.removeItem(KEY)}catch(_){}showLogin();$('#lerr').textContent='Anahtarın süresi dolmuş, yenisini gir.';$('#lerr').classList.remove('hide');return}$('#list').innerHTML='<p class="err">Dosyalar okunamadı ('+esc(err.message)+'). Yenile’ye bas.</p>';return}
+ F.urunler=F.urunler||[];F.kategoriler=F.kategoriler||[];
+ orig=snap();renderAll();
+}
+const snap=()=>JSON.stringify([F,S]);
+const dirty=()=>!!F&&snap()!==orig;
+function changed(){$('#bar').classList.toggle('show',dirty())}
+
+function renderAll(){
+ $('#acik').checked=S.acik===true;st();
+ $('#kb').value=S.kapaliBaslik||'';$('#km').value=S.kapaliMesaj||'';
+ $('#duyuru').value=F.duyuru||'';
+ tabs();list();changed();
+}
+function st(){const a=S.acik===true;$('#stTxt').innerHTML=a?'<span class="pill on">Açık</span> Site yayında':'<span class="pill off">Kapalı</span> Ziyaretçiler kapalı ekranı görür';$('#kapaliAyar').classList.toggle('hide',a)}
+$('#acik').onchange=()=>{S.acik=$('#acik').checked;st();changed();if(!S.acik)toast('Kapatmak için aşağıdan Kaydet’e bas.')};
+$('#kb').oninput=()=>{S.kapaliBaslik=$('#kb').value;changed()};
+$('#km').oninput=()=>{S.kapaliMesaj=$('#km').value;changed()};
+$('#duyuru').oninput=()=>{F.duyuru=$('#duyuru').value;changed()};
+
+/* liste */
+const imgOf=p=>p.gorsel&&/^(data:|https?:)/.test(p.gorsel)?p.gorsel:(p.gorsel||('gorseller/'+p.id+'.webp'))+'?v='+encodeURIComponent(F.guncelleme||'');
+function tabs(){$('#tabs').innerHTML=[{id:'hepsi',ad:'Hepsi'}].concat(F.kategoriler).map(c=>`<button type="button" data-k="${esc(c.id)}" class="${c.id===kat?'act':''}">${esc(c.ad)}</button>`).join('')}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kat=b.dataset.k;tabs();list()};
+$('#q').oninput=()=>list();
+function priceTxt(p){const a=(p.secenekler||[]).filter(o=>isNum(o.fiyat));return a.length?a.map(o=>(p.secenekler.length>1?o.ad+' ':'')+tl(o.fiyat)).join(' · '):'Fiyat yok'}
+function list(){
+ const q=$('#q').value.trim().toLocaleLowerCase('tr');
+ const items=F.urunler.map((p,i)=>({p,i})).filter(({p})=>(kat==='hepsi'||p.kategori===kat)&&(!q||String(p.ad).toLocaleLowerCase('tr').includes(q)));
+ $('#list').innerHTML=items.length?items.map(({p,i})=>`<div class="item" data-i="${i}"><img src="${esc(imgOf(p))}" alt="" loading="lazy" onerror="this.src='urun.svg'"><div class="t"><b>${esc(p.ad)}</b><div class="p">${esc(priceTxt(p))}</div></div>${p.aktif===false?'<span class="pill off">Gizli</span>':p.tukendi?'<span class="pill off">Tükendi</span>':''}</div>`).join(''):'<p class="muted">Ürün yok.</p>';
+}
+$('#list').onclick=e=>{const it=e.target.closest('[data-i]');if(it)edit(+it.dataset.i)};
+
+/* düzenleme */
+function optRow(o){const d=document.createElement('div');d.className='opt';d.innerHTML=`<input placeholder="Ad (ör. 100 gr)" value="${esc(o.ad)}"><input inputmode="decimal" placeholder="Fiyat" value="${isNum(o.fiyat)?o.fiyat:''}"><button type="button" aria-label="Seçeneği sil">×</button>`;d.querySelector('button').onclick=()=>d.remove();$('#eOpts').appendChild(d)}
+function edit(i){
+ cur=i;const p=F.urunler[i];
+ $('#eTitle').textContent=p.ad||'Yeni ürün';
+ $('#ePic').src=imgOf(p);$('#ePic').onerror=function(){this.onerror=null;this.src='urun.svg'};$('#ePicNote').textContent='';
+ $('#eAd').value=p.ad||'';$('#eAcik').value=p.aciklama||'';
+ $('#eKat').innerHTML=F.kategoriler.map(c=>`<option value="${esc(c.id)}"${c.id===p.kategori?' selected':''}>${esc(c.ad)}</option>`).join('');
+ $('#eOpts').innerHTML='';(p.secenekler&&p.secenekler.length?p.secenekler:[{ad:'Porsiyon',fiyat:null}]).forEach(optRow);
+ $('#eAktif').checked=p.aktif!==false;$('#eTuk').checked=!!p.tukendi;$('#eStar').checked=!!p.oneCikan;
+ $('#sheet').classList.add('show');document.body.style.overflow='hidden';
+}
+function closeSheet(){$('#sheet').classList.remove('show');document.body.style.overflow='';cur=null}
+function apply(){
+ const p=F.urunler[cur];if(!p)return true;
+ const ad=$('#eAd').value.trim();if(!ad){toast('Ürün adı boş olamaz.');return false}
+ const opts=[...$('#eOpts').children].map(d=>{const [a,f]=d.querySelectorAll('input');const v=f.value.trim().replace(',','.');return {ad:a.value.trim()||'Porsiyon',fiyat:v===''?null:Number(v)}});
+ if(opts.some(o=>o.fiyat!==null&&!isNum(o.fiyat))){toast('Fiyatlara sadece rakam yaz.');return false}
+ p.ad=ad;p.aciklama=$('#eAcik').value.trim();p.kategori=$('#eKat').value;
+ p.secenekler=opts.length?opts:[{ad:'Porsiyon',fiyat:null}];
+ p.aktif=$('#eAktif').checked;
+ if($('#eTuk').checked)p.tukendi=true;else delete p.tukendi;
+ if($('#eStar').checked)p.oneCikan=true;else delete p.oneCikan;
+ return true;
+}
+$('#eOk').onclick=()=>{if(!apply())return;closeSheet();list();changed()};
+$('#eClose').onclick=()=>{const p=F.urunler[cur];if(p&&!p.ad&&!$('#eAd').value.trim()){F.urunler.splice(cur,1);closeSheet();list();changed();return}if(!apply())return;closeSheet();list();changed()};
+$('#eOptAdd').onclick=()=>optRow({ad:'',fiyat:null});
+$('#eDel').onclick=()=>{const p=F.urunler[cur];if(!confirm('“'+(p.ad||'Ürün')+'” silinsin mi? Kaydet’e basınca sitede de silinir.'))return;F.urunler.splice(cur,1);closeSheet();list();changed()};
+$('#add').onclick=()=>{
+ const k=kat!=='hepsi'?kat:(F.kategoriler[0]||{}).id;
+ let id='yeni-'+Date.now().toString(36);
+ F.urunler.push({id,kategori:k,ad:'',aciklama:'',aktif:true,secenekler:[{ad:'Porsiyon',fiyat:null}]});
+ edit(F.urunler.length-1);$('#eAd').focus();
+};
+
+/* fotoğraf: kare kırp, küçült, webp olarak yükle */
+function shrink(file){return new Promise((res,rej)=>{
+ const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{const n=Math.min(img.naturalWidth,img.naturalHeight),z=Math.min(720,n);const c=document.createElement('canvas');c.width=c.height=z;
+  c.getContext('2d').drawImage(img,(img.naturalWidth-n)/2,(img.naturalHeight-n)/2,n,n,0,0,z,z);URL.revokeObjectURL(u);
+  const done=b=>{if(!b)return rej(new Error('çevrilemedi'));const r=new FileReader();r.onload=()=>res({b64:String(r.result).split(',')[1],ext:b.type==='image/webp'?'webp':'jpg',url:r.result});r.readAsDataURL(b)};
+  c.toBlob(b=>{if(b&&b.type==='image/webp')done(b);else c.toBlob(done,'image/jpeg',.85)},'image/webp',.82)};
+ img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('okunamadı'))};img.src=u})}
+$('#eFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||cur===null)return;
+ if(!apply())return;
+ const p=F.urunler[cur];
+ if(!p.id||String(p.id).startsWith('yeni-')){let base=slug(p.ad),id=base,n=2;while(F.urunler.some(x=>x!==p&&x.id===id))id=base+'-'+n++;p.id=id}
+ $('#ePicNote').textContent='Yükleniyor…';
+ try{
+  const r=await shrink(f);
+  const stamp=new Date().toISOString().replace(/\D/g,'').slice(0,12);
+  const path='gorseller/'+p.id+'-'+stamp+'.'+r.ext;
+  await put(path,r.b64,null,'Panel: '+p.ad+' fotoğrafı');
+  const old=p.gorsel;
+  p.gorsel=path;delete p.fotoYok;
+  $('#ePic').src=r.url;$('#ePicNote').textContent='Fotoğraf yüklendi. Sitede görünmesi için Kaydet’e bas.';
+  changed();
+  if(old&&new RegExp('^gorseller/'+p.id.replace(/[-]/g,'\\-')+'-\\d{12}\\.(webp|jpg)$').test(old)){try{const d=await gh('/contents/'+old+'?ref='+BRANCH);await gh('/contents/'+old,{method:'DELETE',body:JSON.stringify({message:'Panel: eski fotoğraf silindi',sha:d.sha,branch:BRANCH})})}catch(_){}}
+ }catch(err){$('#ePicNote').textContent='Fotoğraf yüklenemedi ('+(err.status||err.message)+').'}
+};
+
+/* kaydet */
+$('#undo').onclick=()=>{const o=JSON.parse(orig);F=o[0];S=o[1];renderAll();toast('Değişiklikler geri alındı.')};
+$('#save').onclick=async()=>{
+ const sb=$('#save');sb.disabled=true;sb.textContent='Kaydediliyor…';
+ try{
+  const o=JSON.parse(orig);
+  F.urunler=F.urunler.filter(p=>String(p.ad||'').trim());
+  if(JSON.stringify(o[0])!==JSON.stringify(F)){
+   const d=new Date();F.guncelleme=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+   const r=await put('fiyatlar.json',b64e(JSON.stringify(F,null,1)+'\n'),Fsha,'Panel: menü güncellendi');Fsha=r.content.sha;
+  }
+  if(JSON.stringify(o[1])!==JSON.stringify(S)){
+   const r=await put('durum.json',b64e(JSON.stringify(S,null,1)+'\n'),Ssha,S.acik?'Panel: site açıldı':'Panel: site kapatıldı');Ssha=r.content.sha;
+  }
+  orig=snap();changed();list();
+  toast('Kaydedildi. Sitede 1-2 dakika içinde görünür.',3500);
+ }catch(err){
+  toast(err.status===409||err.status===422?'Bu arada başka yerden değişiklik yapılmış. Yenile’ye basıp tekrar dene.':err.status===401?'Anahtarın süresi dolmuş. Çıkış yapıp yenisini gir.':'Kaydedilemedi ('+(err.status||err.message)+'). Tekrar dene.',5000);
+ }
+ sb.disabled=false;sb.textContent='Kaydet';
+};
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+
+/* aç */
+(async()=>{
+ let t=null;try{t=localStorage.getItem(KEY)}catch(_){}
+ if(!t)return showLogin();
+ token=t;
+ try{await start()}catch(_){showLogin()}
+})();
+}
+</script>
+</body>
+</html>

@@ -39,7 +39,31 @@ Bunların hepsi artık senin reponda.
 
 ---
 
-## Günlük kullanım (hepsi github.com üzerinden, menu-kontrol reposunda)
+## Yönetim paneli (en kolayı)
+
+https://suleymanckr07.github.io/menu-kontrol/
+
+Telefondan aç, ilk seferde GitHub erişim anahtarını yapıştır (aşağıda nasıl alınacağı yazıyor).
+Sonra buradan siteyi açıp kapatabilir, fiyat değiştirebilir, ürün ekleyip silebilir, fotoğraf yükleyebilirsin.
+**Kaydet**'e basınca değişiklik 1-2 dakikada sitede görünür.
+
+Anahtar sadece kendi telefonunda/tarayıcında saklanır, repoya yazılmaz. Anahtarı olmayan biri sayfayı açsa bile hiçbir şeyi değiştiremez.
+Telefonun kaybolursa ya da şüphelenirsen GitHub'da anahtarı silmen yeterli.
+
+### Erişim anahtarı (token) alma, iPhone'dan
+
+1. Safari'de github.com'a gir, giriş yap.
+2. Sağ üstte profil fotoğrafı → **Settings**.
+3. En altta **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+4. **Token name**: `menu-panel`. **Expiration**: istediğin süre (ör. 1 yıl; süre bitince yenisini alırsın).
+5. **Repository access** → **Only select repositories** → `menu-kontrol` seç.
+6. **Permissions** → **Repository permissions** → **Contents** → **Read and write**.
+7. En altta **Generate token** → çıkan `github_pat_…` kodunu kopyala.
+8. Paneli aç, kodu yapıştır, **Giriş yap**.
+
+Kod bir daha gösterilmez; kaybedersen yenisini oluşturursun.
+
+## Elle düzenleme (github.com üzerinden, menu-kontrol reposunda)
 
 Bir dosyayı düzenlemek için: dosyaya tıkla → sağ üstteki **kalem** simgesi → değiştir → **Commit changes**.
 Değişiklik genelde **1-2 dakika** içinde sitede görünür.
