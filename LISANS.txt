@@ -1,0 +1,7 @@
+Bu klasördeki yazı tipleri sitenin kendi sunucusundan yüklenir (Google Fonts'a bağlanmaz).
+
+- Inter            : SIL Open Font License 1.1 (LICENSE-Inter.txt)
+- Unbounded        : SIL Open Font License 1.1 - https://github.com/googlefonts/unbounded
+- Kalam            : SIL Open Font License 1.1 - https://github.com/itfoundry/kalam
+
+Lisans metni: https://openfontlicense.org
