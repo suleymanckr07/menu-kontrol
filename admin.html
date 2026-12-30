@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menü yönetimi · Döner Köşesi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#A30C24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C4}
+:root{color-scheme:light;--bg:#F7F2EE;--card:#fff;--soft:#F6ECE5;--ink:#1D1311;--mut:#6B5550;--line:#E7D8CE;--red:#C8102E;--red2:#9E0B23;--yel:#FFC93C;--ok:#14853F;--err:#C4101C}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#120C0B;--card:#1E1615;--soft:#2A1D1B;--ink:#F7ECE8;--mut:#C2AFA9;--line:#3A2A27;--ok:#4BD583;--err:#FF7A84}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120C0B;--card:#1E1615;--soft:#2A1D1B;--ink:#F7ECE8;--mut:#C2AFA9;--line:#3A2A27;--ok:#4BD583;--err:#FF7A84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;padding-bottom:90px}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+.ah{background:linear-gradient(110deg,#42050e,#ae1524);color:#fff;padding-top:22px}
+.ah .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ah small{font-weight:700;color:#ffcc51}
+.ah h1{font-size:28px}
+.ah p{margin:2px 0 0;color:#FFE2E6;font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:18px}
+.tabs button{flex:none;border:0;background:transparent;color:#FFE2E6;font-weight:600;padding:12px 16px;border-radius:14px 14px 0 0;min-height:46px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--red2)}
+.btn.s{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.s:hover{background:var(--soft)}
+.btn.lt{background:#ffffff1f;border:1.5px solid #ffffff4d}
+.btn.d{background:transparent;color:var(--err);border:1.5px solid currentColor}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sq{width:40px;height:40px;padding:0;border-radius:12px}
+main{padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.info{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut);margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.box>h2{font-size:18px;margin-bottom:6px}
+.box>p.h{color:var(--mut);font-size:14px;margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select{flex:1 1 200px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:0}
+textarea{min-height:200px;font:13px/1.4 ui-monospace,monospace}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+label small,.h{font-weight:500;color:var(--mut)}
+.ck{flex-direction:row;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.ck input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.entry{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:0}
+.entry img{width:60px;height:60px;border-radius:14px;object-fit:cover;background:var(--soft);flex:none}
+.entry .n{flex:1}
+.entry .n small{display:block;color:var(--mut);font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.chip.g{background:var(--soft);color:var(--mut)}
+.chip.y{background:var(--yel);color:#1D1311}
+.chip.r{background:#FDE3E6;color:#9E0B23}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s;pointer-events:none}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+.mv{display:flex;gap:4px}
+.mv button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.pt{width:100%;border-collapse:collapse}
+.pt td{padding:8px 0;border-top:1px solid var(--line);vertical-align:middle}
+.pt tr:first-child td{border-top:0}
+.pt .pn{font-weight:700;padding-right:10px}
+.pt .pn small{display:block;font-weight:500;color:var(--mut)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.ops label{width:104px;font-size:12px;font-weight:600;color:var(--mut)}
+.ops input{text-align:right}
+.ops input:placeholder-shown{border-style:dashed}
+@media(max-width:640px){.pt tr{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.pt td{border:0;padding:0}.ops{justify-content:flex-start}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
+.hours{display:grid;gap:6px;margin-top:8px}
+.hr{display:grid;grid-template-columns:110px 80px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.hr input[type=time]{min-height:40px;padding:6px 8px}
+@media(max-width:520px){.hr{grid-template-columns:90px 70px minmax(0,1fr) minmax(0,1fr);font-size:14px}}
+.sube{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;margin-top:12px}
+.sube h3{font-size:16px}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.sbar .wrap{display:flex;align-items:center;gap:10px}
+#st{flex:1;font-size:14px;color:var(--mut)}
+#st.ok{color:var(--ok);font-weight:700}
+dialog{border:0;border-radius:22px;color:var(--ink);background:var(--card);width:min(560px,96vw);max-height:92dvh;padding:0}
+dialog::backdrop{background:#21070ba6}
+.dlg{display:grid;gap:14px;padding:20px}
+.dlg h2{font-size:20px}
+.dlg .bar{position:sticky;bottom:0;background:var(--card);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 2px;border-top:1px solid var(--line)}
+.photo{display:flex;gap:12px;align-items:center}
+.photo img{width:84px;height:84px;border-radius:16px;object-fit:cover;background:var(--soft);flex:none}
+.photo div{display:grid;gap:6px;flex:1}
+.variant{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:end}
+.variant button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.chks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.err{color:var(--err);font-size:14px;font-weight:600}
+.empty{color:var(--mut);padding:10px 0}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0}
+
+.exr{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.exr label{flex:1 1 160px}
+.exr .btn{flex:none}
+
+/* v6: aç/kapa, tükendi, kategoriye ekle */
+.entry .ctl{display:flex;align-items:center;gap:12px;flex:none}
+.entry .so{min-height:0;font-size:14px;gap:6px}
+.entry .so input{width:18px;height:18px}
+.swl{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+.swl small{font-size:11px;color:var(--mut)}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bh h2{margin:0}
+.pq{display:flex;gap:14px;margin-top:4px}
+.pq .ck{min-height:0;font-size:13px;font-weight:500;gap:6px}
+.pq .ck input{width:18px;height:18px}
+@media(max-width:640px){.entry{flex-wrap:wrap}.entry .ctl{width:100%;justify-content:flex-end;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="ah">
+ <div class="wrap">
+  <div class="top">
+   <div><small>Döner Köşesi</small><h1>Menü yönetimi</h1><p id="counts">Yükleniyor…</p></div>
+   <a class="btn lt" href="index.html" target="_blank" rel="noopener">Siteyi aç ↗</a>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Bölümler">
+   <button role="tab" id="tb-urun" aria-controls="t-urun" aria-selected="true">Ürünler</button>
+   <button role="tab" id="tb-fiyat" aria-controls="t-fiyat" aria-selected="false">Fiyatlar</button>
+   <button role="tab" id="tb-isletme" aria-controls="t-isletme" aria-selected="false">İşletme bilgileri</button>
+   <button role="tab" id="tb-yayin" aria-controls="t-yayin" aria-selected="false">Yayınla</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="info">Ürünü açıp kapatabilir, tükendi diye işaretleyebilir, fiyatları değiştirebilir ve yeni ürün ekleyebilirsin. Değişiklikler önce bu tarayıcıda taslak olarak saklanır. Sitede görünmesi için <b>Yayınla</b> bölümünden <b>fiyatlar.json</b> dosyasını indirip GitHub'daki menu-kontrol reposuna yükle.</p>
+
+ <section id="t-urun" role="tabpanel" aria-labelledby="tb-urun">
+  <div class="tools"><input id="search" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><select id="filter" aria-label="Kategori"></select><button class="btn" id="new" type="button">+ Yeni ürün</button></div>
+  <div id="list" style="display:grid;gap:16px;margin-top:16px"></div>
+  <div class="box" style="margin-top:16px">
+   <h2>Kategoriler</h2><p class="h">Adını değiştir, sırasını oklarla ayarla. Boş kategoriler sitede görünmez.</p>
+   <div id="catList"></div>
+   <div class="tools" style="margin-top:10px"><input id="catNew" placeholder="Yeni kategori adı" aria-label="Yeni kategori adı" maxlength="40"><button class="btn s" type="button" id="catAdd">Kategori ekle</button></div>
+  </div>
+ </section>
+
+ <section id="t-fiyat" role="tabpanel" aria-labelledby="tb-fiyat" hidden>
+  <p class="info" style="border-left-color:var(--ok)">Fiyatı buradan hızlıca güncelle. Boş bırakılan seçenek sitede görünmez.</p>
+  <div id="prices" style="display:grid;gap:16px;margin-top:16px"></div>
+ </section>
+
+ <section id="t-isletme" role="tabpanel" aria-labelledby="tb-isletme" hidden>
+  <div class="box">
+   <h2>Genel</h2>
+   <div class="g2" style="margin-top:10px">
+    <label>WhatsApp sipariş numarası<input id="g-wa" inputmode="numeric" placeholder="905xxxxxxxxx" maxlength="12"><small>90 ile başlayan, boşluksuz 12 hane. Siparişler bu numaraya gelir.</small><span class="err" id="g-wa-e" hidden>90 ile başlayan 12 haneli numara yaz.</span></label>
+    <label>Instagram kullanıcı adı<input id="g-ig" placeholder="donerkosesi" maxlength="40"><small>@ işaretsiz. Boş bırakırsan sitede görünmez.</small></label>
+    <label>Paket ücreti (TL)<input id="g-fee" type="number" min="0" step="1" inputmode="numeric"><small>0 yazarsan sitede “paket ücreti yok” yazar.</small></label>
+    <label>Duyuru şeridi<input id="g-duyuru" maxlength="120" placeholder="Örn. Bugün 22:00’ye kadar açığız"><small>Doluysa sitenin en üstünde sarı şeritte görünür.</small></label>
+   </div>
+  </div>
+  <div class="box">
+   <h2>KVKK bilgileri</h2><p class="h">KVKK aydınlatma metninde görünür. Boş alanlar sayfada görünmez; unvan boşsa “Döner Köşesi”, adres boşsa sitedeki ana adres yazılır. Unvanı vergi levhandan aynen yaz.</p>
+   <div class="g2" style="margin-top:10px">
+    <label style="grid-column:1/-1">Ticari unvan<input data-kv="unvan" maxlength="160" placeholder="Boşsa “Döner Köşesi” yazılır"><small>Şahıs işletmesiyse vergi levhasındaki ad soyad ve işletme adı.</small></label>
+    <label style="grid-column:1/-1">Yazışma adresi<input data-kv="adres" maxlength="200" placeholder="Boş bırakırsan sitedeki ana adres kullanılır"></label>
+    <label>KVKK başvuruları için e-posta (varsa)<input data-kv="eposta" type="email" maxlength="120" placeholder="ornek@alanadi.com"></label>
+    <label>Sipariş mesajları ne kadar saklanır<input data-kv="saklama" maxlength="120" placeholder="Örn. siparişin teslim edilmesinden sonra 30 gün"></label>
+    <label>KEP adresi (varsa)<input data-kv="kep" maxlength="120"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>Vergi dairesi ve no (isteğe bağlı)<input data-kv="vergi" maxlength="80"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>MERSİS no (varsa)<input data-kv="mersis" maxlength="20" inputmode="numeric"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>Metnin son güncelleme tarihi<input data-kv="tarih" type="date"></label>
+   </div>
+  </div>
+  <div class="box">
+   <h2>Şubeler</h2><p class="h">Adres, telefon, harita ve çalışma saatleri. Saatleri girersen sitede “Şu an açık / kapalı” bilgisi görünür.</p>
+   <div id="subes"></div>
+  </div>
+ </section>
+
+ <section id="t-yayin" role="tabpanel" aria-labelledby="tb-yayin" hidden>
+  <div class="box">
+   <h2>Siteye nasıl yüklenir?</h2>
+   <ol class="steps">
+    <li><b>Menüyü indir</b> düğmesine bas; <b>fiyatlar.json</b> dosyası iner.</li>
+    <li>GitHub'da <b>menu-kontrol</b> reposunu aç, <b>Add file → Upload files</b> de.</li>
+    <li>İnen <b>fiyatlar.json</b> dosyasını sürükleyip bırak, <b>Commit changes</b> de. Eski dosyanın yerine geçer; site 1-2 dakika içinde yeni menüyü gösterir.</li>
+   </ol>
+   <div class="tools" style="margin-top:14px"><button class="btn" type="button" id="download">Menüyü indir</button></div>
+  </div>
+  <div class="box">
+   <h2>Yedek ve geri yükleme</h2>
+   <p class="h">Elindeki bir fiyatlar.json dosyasını açarak taslağı ona çevirebilir ya da taslağı silip yayındaki menüye dönebilirsin.</p>
+   <div class="tools"><label class="btn s" style="flex-direction:row">Dosyadan yükle<input type="file" id="import" accept="application/json,.json" hidden></label><button class="btn s" type="button" id="copy">JSON'u kopyala</button><button class="btn d" type="button" id="reset">Taslağı sil</button></div>
+   <details style="margin-top:12px"><summary>Menü verisini göster</summary><textarea id="out" readonly aria-label="Menü verisi (JSON)" style="margin-top:8px"></textarea></details>
+  </div>
+ </section>
+</main>
+
+<div class="sbar"><div class="wrap"><span id="st" role="status" aria-live="polite">Henüz değişiklik yok.</span><button class="btn" type="button" id="download2">Menüyü indir</button></div></div>
+
+<dialog id="editor" aria-labelledby="title"><form class="dlg" id="form" novalidate>
+ <h2 id="title">Ürün</h2>
+ <div class="photo"><img id="pic" alt="Ürün fotoğrafı"><div><label class="btn s" style="flex-direction:row">Fotoğraf seç<input type="file" id="image" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn s" id="resetImage">Varsayılan görsel</button></div></div>
+ <label>Ürün adı<input id="name" maxlength="80" required></label>
+ <label>Kategori<select id="category"></select></label>
+ <label>Açıklama<input id="description" maxlength="300"></label>
+ <label>İçindekiler<input id="ingredients" placeholder="Marul, Patates, Turşu"><small>Virgülle ayır. Müşteri istemediğini çıkarabilir.</small></label>
+ <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:700;margin-bottom:6px">Porsiyon / boy ve fiyat</legend><div id="options" style="display:grid;gap:8px"></div><small class="h">Fiyatı boş bırakılan seçenek sitede görünmez.</small><button type="button" class="btn s" id="option">+ Seçenek ekle</button></fieldset>
+ <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Lavaş / ekmek seçenekleri</legend><div class="chks" id="breads"></div><small class="h">Birden fazla seçersen müşteri seçebilir; fiyat farkı Fiyatlar bölümünden ayarlanır.</small></fieldset>
+ <div class="chks"><label class="ck"><input type="checkbox" id="extra">Ekstra eklenebilir</label><label class="ck"><input type="checkbox" id="star">Öne çıkar (★ Öne çıkan)</label><label class="ck"><input type="checkbox" id="nopic">Fotoğrafsız göster</label><label class="ck"><input type="checkbox" id="active">Menüde göster</label><label class="ck"><input type="checkbox" id="soldout">Tükendi (menüde görünür, sipariş alınmaz)</label></div>
+ <p class="err" id="ferr" hidden></p>
+ <div class="bar"><button class="btn" id="save">Kaydet</button><button type="button" class="btn s" id="cancel">Vazgeç</button><button type="button" class="btn d" id="del" style="margin-left:auto">Ürünü sil</button></div>
+</form></dialog>
+
+<dialog id="ask" aria-labelledby="askT"><div class="dlg"><h2 id="askT">Emin misin?</h2><p id="askM" style="margin:0"></p><div class="bar"><button class="btn" type="button" id="askY">Evet</button><button class="btn s" type="button" id="askN">Vazgeç</button></div></div></dialog>
+
+<script type="application/json" id="seed">{"guncelleme": "2026-12-14", "whatsapp": "905312172607", "telefon": "0 531 217 26 07", "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA", "instagram": "donerkosesi", "duyuru": "", "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir. saatler: Pazartesiden pazara 7 gün, her gün [\"11:00\",\"23:00\"] ya da kapalı gün için null; saatler null ise sitede saat gösterilmez. Kategoride gorsel:false ise o kategorinin kartlarında fotoğraf gösterilmez. duyuru dolu ise sitenin üstünde şerit olarak görünür. Bir üründe fotoYok:true ise o ürünün kartında fotoğraf gösterilmez. kvkk: KVKK sayfasındaki işletme bilgileri. unvan boşsa “Döner Köşesi” yazılır, adres boşsa ana adres kullanılır, saklama boşsa 30 gün yazılır; eposta, kep, vergi ve mersis boşsa o satırlar gizlenir. Bir üründe tukendi:true ise ürün menüde soluk görünür, “Tükendi” yazar ve sipariş alınmaz.", "ekmekler": [{"id": "lavas", "ad": "Lavaş", "fiyat": 0}, {"id": "ucceyrek", "ad": "Üç çeyrek ekmek", "fiyat": 15}, {"id": "tam", "ad": "Tam ekmek", "fiyat": 20}], "ekstralar": [{"id": "cheddar", "ad": "Ekstra cheddar", "fiyat": 30}, {"id": "kasar", "ad": "Ekstra kaşar", "fiyat": 30}, {"id": "lavas", "ad": "Çift lavaş", "fiyat": 20}, {"id": "acili", "ad": "Acılı", "fiyat": 0}], "kategoriler": [{"id": "tavuk", "ad": "Tavuk Döner", "gorsel": false}, {"id": "et", "ad": "Et Döner", "gorsel": false}, {"id": "ekmek", "ad": "Ekmek Arası", "gorsel": false}, {"id": "diger", "ad": "Patso & Patates", "gorsel": true}, {"id": "icecek", "ad": "İçecekler", "gorsel": false}, {"id": "tatli", "ad": "Tatlı", "gorsel": true}], "urunler": [{"id": "hatay", "kategori": "tavuk", "ad": "Hatay Usulü Tavuk Döner", "aciklama": "Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.", "oneCikan": true, "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 160}, {"ad": "100 gr", "fiyat": 180}, {"ad": "150 gr", "fiyat": 220}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Turşu", "Sarımsaklı mayonez", "Domates sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "zurna", "kategori": "tavuk", "ad": "Zurna Dürüm", "aciklama": "Uzun lavaşta bol döner. Marul, patates, turşu, sarımsaklı mayonez, domates sos.", "aktif": true, "secenekler": [{"ad": "150 gr", "fiyat": 320}, {"ad": "200 gr", "fiyat": 370}], "icindekiler": ["Marul", "Patates", "Turşu", "Sarımsaklı mayonez", "Domates sos"], "ekstra": true}, {"id": "ranch", "kategori": "tavuk", "ad": "Ranch Soslu Tavuk Döner", "aciklama": "Marul, patates ve ranch sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Ranch sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "burger", "kategori": "tavuk", "ad": "Burger Soslu Tavuk Döner", "aciklama": "Marul, patates ve burger sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Burger sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "barbeku", "kategori": "tavuk", "ad": "Barbekü Soslu Tavuk Döner", "aciklama": "Marul, patates ve barbekü sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Barbekü sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "pilav-tavuk", "kategori": "tavuk", "ad": "Pilav Üstü Tavuk Döner", "aciklama": "Pilav üstünde tavuk döner; marul, patates, turşu ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": null}, {"ad": "100 gr", "fiyat": 260}, {"ad": "150 gr", "fiyat": 310}, {"ad": "200 gr", "fiyat": 375}], "icindekiler": ["Marul", "Patates", "Turşu"], "ekstra": true}, {"id": "et-doner", "kategori": "et", "ad": "Et Döner", "aciklama": "Domates, marul ve soğan ile. Lavaşta ya da ekmek arası.", "aktif": true, "secenekler": [{"ad": "100 gr", "fiyat": 325}, {"ad": "150 gr", "fiyat": 375}, {"ad": "200 gr", "fiyat": 600}], "icindekiler": ["Domates", "Marul", "Soğan"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "iskender", "kategori": "et", "ad": "Et İskender", "aciklama": "", "aktif": false, "secenekler": [{"ad": "100 gr", "fiyat": 500}, {"ad": "150 gr", "fiyat": 650}], "icindekiler": []}, {"id": "pilav-et", "kategori": "et", "ad": "Pilav Üstü Et Döner", "aciklama": "Pilav üstünde et döner; domates, soğan ile.", "aktif": true, "secenekler": [{"ad": "100 gr", "fiyat": 425}, {"ad": "150 gr", "fiyat": 500}, {"ad": "200 gr", "fiyat": 680}], "icindekiler": ["Domates", "Soğan"], "ekstra": true}, {"id": "klasik", "kategori": "ekmek", "ad": "Klasik Döner", "aciklama": "Ekmek arası klasik: ketçap, mayonez, domates, marul, soğan.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 160}, {"ad": "100 gr", "fiyat": 180}, {"ad": "150 gr", "fiyat": 220}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Ketçap", "Mayonez", "Domates", "Marul", "Soğan"], "ekmek": ["ucceyrek", "tam"], "ekstra": true}, {"id": "patso", "kategori": "diger", "ad": "Patso Dürüm", "aciklama": "Patates, turşu ve ketçap ile.", "aktif": true, "secenekler": [{"ad": "Porsiyon", "fiyat": 130}], "icindekiler": ["Patates", "Turşu", "Ketçap"], "ekmek": ["lavas", "ucceyrek", "tam"], "fotoYok": true}, {"id": "patates", "kategori": "diger", "ad": "Patates Kızartması", "aciklama": "Porsiyon ya da baharatlı.", "aktif": true, "secenekler": [{"ad": "Porsiyon", "fiyat": 100}, {"ad": "Baharatlı", "fiyat": 110}], "fotoYok": true}, {"id": "pepsi-kutu", "ad": "Pepsi Kutu", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "pepsi-1l", "ad": "Pepsi 1 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 100}]}, {"id": "pepsi-25l", "ad": "Pepsi 2,5 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 120}]}, {"id": "pepsi-zero-kutu", "ad": "Pepsi Zero Sugar Kutu", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "pepsi-zero-1l", "ad": "Pepsi Zero Sugar 1 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 100}]}, {"id": "lipton-mango", "ad": "Lipton Ice Tea Mango", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "lipton-seftali", "ad": "Lipton Ice Tea Şeftali", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "yedigun", "ad": "Yedigün Portakal", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "uludag-gazoz", "ad": "Uludağ Gazoz", "kategori": "icecek", "aciklama": "Cam şişe", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 50}]}, {"id": "uludag-limonata", "ad": "Uludağ Limonata", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 45}]}, {"id": "uludag-maden-suyu", "ad": "Uludağ Maden Suyu", "kategori": "icecek", "aciklama": "Cam şişe", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "ayran-175", "ad": "Sütaş Ayran 175 ml", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 25}]}, {"id": "ayran-275", "ad": "Sütaş Ayran 275 ml", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "salgam", "kategori": "icecek", "ad": "Şalgam", "aktif": true, "secenekler": [{"ad": "Acılı", "fiyat": 45}, {"ad": "Acısız", "fiyat": 45}], "aciklama": "Acılı ya da acısız"}, {"id": "limonata", "kategori": "icecek", "ad": "Limonata", "aktif": true, "secenekler": [{"ad": "Bardak", "fiyat": 50}, {"ad": "1 L", "fiyat": 90}]}, {"id": "su-sural", "ad": "Su", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 20}]}, {"id": "tatlim", "kategori": "tatli", "ad": "Sütaş Tatlım", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "sutlac", "kategori": "tatli", "ad": "Fırın Sütlaç", "aktif": false, "secenekler": [{"ad": "Adet", "fiyat": null}]}], "subeler": [{"ad": "Kuzeyyaka Şubesi", "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA", "apple": "https://maps.apple/p/CcU68qf-jbMidF", "harita": "Kuzeyyaka Mahallesi Göksu Caddesi No:73/A Kepez Antalya", "tel": "0 531 217 26 07", "saatler": null}, {"ad": "Dokuma Şubesi", "adres": "", "apple": "https://maps.apple/p/6yvw-GYemh874~", "harita": "Döner Köşesi Dokuma Antalya", "tel": "0 531 468 51 96", "saatler": null}], "paketUcreti": 0, "kvkk": {"unvan": "", "adres": "", "eposta": "", "kep": "", "vergi": "", "mersis": "", "saklama": "siparişin teslim edilmesinden sonra 30 gün", "tarih": "2026-12-15"}}</script>
+<script>/* Döner Köşesi - menü yönetimi. Taslak bu tarayıcıda (localStorage) tutulur, yayın için fiyatlar.json indirilir. */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='dk-menu-v2';
+const PH='urun.svg';
+const GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const isNum=v=>typeof v==='number'&&isFinite(v);
+const num=v=>String(v).trim()===''?null:Math.max(0,Number(String(v).replace(',','.')));
+const src=p=>p.gorsel||(String(p.id).startsWith('yeni-')||p.id==='pepsi-25l'?PH:'gorseller/'+p.id+'.webp');
+const slug=s=>String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'urun';
+const uniq=(base,list)=>{let id=base,i=2;while(list.some(x=>x.id===id))id=base+'-'+i++;return id};
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let D,index=-1,photo,version=0;
+
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.src.endsWith(PH))t.src=PH},true);
+
+/* onay penceresi (alert/confirm yerine) */
+function ask(msg,yes='Evet'){return new Promise(res=>{const d=$('#ask');$('#askM').textContent=msg;$('#askY').textContent=yes;d.showModal();const done=v=>{d.close();$('#askY').onclick=$('#askN').onclick=null;res(v)};$('#askY').onclick=()=>done(true);$('#askN').onclick=()=>done(false);d.oncancel=()=>done(false)})}
+function note(msg,ok){const s=$('#st');s.textContent=msg;s.classList.toggle('ok',!!ok)}
+
+/* yükleme */
+function seed(){try{return JSON.parse($('#seed').textContent)}catch(e){return null}}
+function load(){
+ (location.protocol==='file:'?Promise.resolve(seed()):fetch('fiyatlar.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>seed()))
+ .then(d=>{
+  if(!d||!Array.isArray(d.urunler))throw 0;
+  D=d;
+  try{const t=localStorage.getItem(KEY);if(t){const j=JSON.parse(t);if(j&&Array.isArray(j.urunler)){D=j;note('Bu cihazdaki taslak açıldı. Yayınlamak için menüyü indir.')}}}catch(e){}
+  fix();init();
+ }).catch(()=>{$('#list').innerHTML='<p class="err">fiyatlar.json okunamadı. Dosyanın admin.html ile aynı klasörde olduğundan emin ol.</p>'});
+}
+function fix(){
+ D.kategoriler=D.kategoriler||[];D.urunler=D.urunler||[];D.ekmekler=D.ekmekler||[];D.ekstralar=D.ekstralar||[];D.subeler=D.subeler||[];
+ D.urunler.forEach(p=>{p.secenekler=p.secenekler||[{ad:'Porsiyon',fiyat:null}]});
+ if(!('duyuru' in D))D.duyuru='';
+ if(!isNum(D.paketUcreti))D.paketUcreti=0;
+ D.kvkk=Object.assign({unvan:'',adres:'',eposta:'',kep:'',vergi:'',mersis:'',saklama:'',tarih:''},D.kvkk||{});
+}
+function init(){render();renderPrices();renderBiz();syncOut()}
+
+/* sekmeler */
+$$('[role=tab]').forEach(t=>t.onclick=()=>{
+ $$('[role=tab]').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on});
+ if(t.id==='tb-fiyat')renderPrices();if(t.id==='tb-isletme')renderBiz();
+ scrollTo({top:0});
+});
+
+/* ürün listesi */
+function render(){
+ const cats=D.kategoriler.map(c=>`<option value="${esc(c.id)}">${esc(c.ad)}</option>`).join('');
+ const f=$('#filter').value;
+ $('#filter').innerHTML='<option value="">Tüm kategoriler</option>'+cats;$('#filter').value=f;
+ $('#category').innerHTML=cats;
+ const q=$('#search').value.trim().toLocaleLowerCase('tr');
+ $('#counts').textContent=D.urunler.length+' ürün · '+D.urunler.filter(p=>p.aktif!==false).length+' tanesi sitede'+(D.urunler.some(p=>p.tukendi&&p.aktif!==false)?' · '+D.urunler.filter(p=>p.tukendi&&p.aktif!==false).length+' tükendi':'');
+ let h='';
+ D.kategoriler.forEach(c=>{
+  if(f&&f!==c.id)return;
+  const items=D.urunler.map((p,i)=>({p,i})).filter(({p})=>p.kategori===c.id&&p.ad.toLocaleLowerCase('tr').includes(q));
+  if(!items.length&&q)return;
+  const rows=items.map(({p,i},k)=>{
+   const pr=p.secenekler.map(o=>o.fiyat).filter(isNum);
+   const meta=pr.length?`${Math.min(...pr)} TL’den · ${pr.length} seçenek`:'Fiyat girilmedi';
+   const chips=(p.oneCikan?'<span class="chip y">★ Öne çıkan</span>':'')+(p.aktif===false?'<span class="chip g">Kapalı</span>':'')+(p.tukendi&&p.aktif!==false?'<span class="chip r">Tükendi</span>':'')+(!pr.length&&p.aktif!==false?'<span class="chip r">Sitede görünmüyor</span>':'');
+   return `<div class="entry"><img src="${esc(src(p))}" alt="" loading="lazy"><div class="n"><b>${esc(p.ad)}</b>${chips}<small>${esc(meta)}</small></div><div class="ctl"><div class="mv"><button type="button" data-up="${i}" aria-label="${esc(p.ad)}: yukarı taşı" ${k?'':'disabled'}>↑</button><button type="button" data-down="${i}" aria-label="${esc(p.ad)}: aşağı taşı" ${k<items.length-1?'':'disabled'}>↓</button></div><label class="ck so" title="Menüde görünür ama sipariş alınmaz"><input type="checkbox" data-t="${i}" ${p.tukendi?'checked':''} aria-label="${esc(p.ad)}: tükendi">Tükendi</label><div class="swl"><label class="sw" title="Menüde göster"><input type="checkbox" data-a="${i}" ${p.aktif!==false?'checked':''} aria-label="${esc(p.ad)}: menüde göster"><span></span></label><small>${p.aktif!==false?'Açık':'Kapalı'}</small></div><button class="btn s" type="button" data-edit="${i}">Düzenle</button></div></div>`;
+  }).join('')||'<p class="empty">Bu kategoride ürün yok.</p>';
+  h+=`<section class="box"><div class="bh"><h2>${esc(c.ad)}</h2><button type="button" class="btn s" data-newcat="${esc(c.id)}">+ ${esc(c.ad)} ekle</button></div>${rows}</section>`;
+ });
+ $('#list').innerHTML=h||'<p class="empty">Ürün bulunamadı.</p>';
+ renderCats();
+}
+$('#search').oninput=$('#filter').onchange=render;
+$('#list').addEventListener('change',e=>{const t=e.target;if(t.dataset.a){D.urunler[+t.dataset.a].aktif=t.checked;out(t.checked?'Ürün açıldı, menüde görünecek.':'Ürün kapatıldı, menüde görünmeyecek.');render()}
+ if(t.dataset.t){const p=D.urunler[+t.dataset.t];if(t.checked)p.tukendi=true;else delete p.tukendi;out(t.checked?`${p.ad} tükendi olarak işaretlendi.`:`${p.ad} yeniden satışta.`);render()}});
+$('#list').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit)edit(+b.dataset.edit);
+ if(b.dataset.newcat)edit(-1,b.dataset.newcat);
+ if(b.dataset.up||b.dataset.down){const i=+(b.dataset.up||b.dataset.down),p=D.urunler[i],dir=b.dataset.up?-1:1;let j=i+dir;while(j>=0&&j<D.urunler.length&&D.urunler[j].kategori!==p.kategori)j+=dir;if(j<0||j>=D.urunler.length)return;[D.urunler[i],D.urunler[j]]=[D.urunler[j],D.urunler[i]];out('Sıra değişti.');render()}
+});
+
+/* kategoriler */
+function renderCats(){
+ $('#catList').innerHTML=D.kategoriler.map((c,i)=>{const n=D.urunler.filter(p=>p.kategori===c.id).length;return `<div class="cat"><input value="${esc(c.ad)}" data-cn="${i}" aria-label="Kategori adı" maxlength="40"><label class="ck" title="Bu kategorideki kartlarda fotoğraf göster" style="min-height:0;flex:none"><input type="checkbox" data-cg="${i}" ${c.gorsel!==false?'checked':''}>Fotoğraf</label><div class="mv"><button type="button" data-cu="${i}" aria-label="${esc(c.ad)}: yukarı" ${i?'':'disabled'}>↑</button><button type="button" data-cd="${i}" aria-label="${esc(c.ad)}: aşağı" ${i<D.kategoriler.length-1?'':'disabled'}>↓</button><button type="button" data-cx="${i}" aria-label="${esc(c.ad)}: sil" title="${n?'İçinde ürün varken silinemez':'Sil'}" ${n?'disabled':''}>×</button></div></div>`}).join('');
+}
+$('#catList').addEventListener('change',e=>{const t=e.target;if(t.dataset.cg){D.kategoriler[+t.dataset.cg].gorsel=t.checked;out(t.checked?'Bu kategoride fotoğraflar gösterilecek.':'Bu kategoride fotoğraflar gizlendi.');return}if(t.dataset.cn){const v=t.value.trim();if(v){D.kategoriler[+t.dataset.cn].ad=v;out('Kategori adı değişti.');render()}else t.value=D.kategoriler[+t.dataset.cn].ad}});
+$('#catList').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const K=D.kategoriler;
+ if(b.dataset.cu){const i=+b.dataset.cu;[K[i-1],K[i]]=[K[i],K[i-1]]}
+ else if(b.dataset.cd){const i=+b.dataset.cd;[K[i+1],K[i]]=[K[i],K[i+1]]}
+ else if(b.dataset.cx){K.splice(+b.dataset.cx,1)}
+ else return;
+ out('Kategoriler güncellendi.');render();
+});
+$('#catAdd').onclick=()=>{const v=$('#catNew').value.trim();if(!v)return $('#catNew').focus();D.kategoriler.push({id:uniq(slug(v),D.kategoriler),ad:v});$('#catNew').value='';out('Kategori eklendi.');render()};
+
+/* hızlı fiyat listesi */
+const pin=(path,v,lab,ph='—')=>`<label>${esc(lab)}<input type="number" min="0" step="1" inputmode="decimal" data-p="${path}" value="${v??''}" placeholder="${ph}"></label>`;
+function renderPrices(){
+ let h=D.kategoriler.map(c=>{
+  const rows=D.urunler.map((p,i)=>p.kategori!==c.id?'':`<tr><td class="pn">${esc(p.ad)}<span class="pq"><label class="ck"><input type="checkbox" data-pa="${i}" ${p.aktif!==false?'checked':''}>Açık</label><label class="ck"><input type="checkbox" data-pt="${i}" ${p.tukendi?'checked':''}>Tükendi</label></span></td><td><div class="ops">${p.secenekler.map((o,j)=>pin(`u.${i}.${j}`,o.fiyat,o.ad)).join('')}</div></td></tr>`).join('');
+  return rows?`<section class="box"><h2>${esc(c.ad)}</h2><table class="pt">${rows}</table></section>`:'';
+ }).join('');
+ h+=`<section class="box"><h2>Lavaş / ekmek farkı</h2><p class="h">Ürün fiyatına eklenir. 0 = fiyata dahil.</p><div class="ops" style="justify-content:flex-start">${D.ekmekler.map((e,i)=>pin(`b.${i}`,e.fiyat,e.ad,'0')).join('')}</div></section>`;
+ h+=`<section class="box" id="exBox"><h2>Ekstralar</h2><p class="h">Ürün penceresinde “Ekstra ekle” bölümünde çıkar, yalnızca düzenleme ekranında “Ekstra eklenebilir” işaretli ürünlerde. Fiyat girilmeyen ekstra sitede görünmez.</p>${D.ekstralar.map((e,i)=>`<div class="exr"><label>Ad<input data-en="${i}" value="${esc(e.ad)}" maxlength="30"></label><label>Fiyat (TL)<input type="number" min="0" step="1" inputmode="decimal" data-p="e.${i}" value="${e.fiyat??''}" placeholder="Girilmedi"></label><button type="button" class="btn s" data-ex="${i}" aria-label="${esc(e.ad)}: sil">Sil</button></div>`).join('')||'<p class="empty">Ekstra yok.</p>'}<div class="exr"><label>Yeni ekstra<input id="exNew" maxlength="30" placeholder="Örn. Ekstra turşu"></label><button type="button" class="btn s" id="exAdd">+ Ekle</button></div></section>`;
+ $('#prices').innerHTML=h;
+}
+$('#prices').addEventListener('input',e=>{
+ const t=e.target;if(!t.dataset.p)return;const [k,a,b]=t.dataset.p.split('.');const v=num(t.value);
+ if(v!=null&&!isFinite(v))return;
+ if(k==='u')D.urunler[a].secenekler[b].fiyat=v;
+ if(k==='b')D.ekmekler[a].fiyat=v??0;
+ if(k==='e')D.ekstralar[a].fiyat=v;
+ out('Fiyat kaydedildi.');
+});
+
+$('#prices').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.pa){const p=D.urunler[+t.dataset.pa];p.aktif=t.checked;out(t.checked?`${p.ad} açıldı.`:`${p.ad} kapatıldı.`);return}
+ if(t.dataset.pt){const p=D.urunler[+t.dataset.pt];if(t.checked)p.tukendi=true;else delete p.tukendi;out(t.checked?`${p.ad} tükendi.`:`${p.ad} yeniden satışta.`);return}
+ if(t.dataset.en){const v=t.value.trim();if(v){D.ekstralar[+t.dataset.en].ad=v;out('Ekstra adı değişti.')}else t.value=D.ekstralar[+t.dataset.en].ad}});
+$('#prices').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='exAdd'){const v=$('#exNew').value.trim();if(!v)return $('#exNew').focus();D.ekstralar.push({id:uniq(slug(v),D.ekstralar),ad:v,fiyat:null});out('Ekstra eklendi. Fiyatını yazınca sitede görünür.');renderPrices();$('#exBox .exr:nth-last-child(2) [data-p]')?.focus();return}
+ if(b.dataset.ex){const i=+b.dataset.ex;if(await ask(`“${D.ekstralar[i].ad}” silinsin mi?`,'Sil')){D.ekstralar.splice(i,1);out('Ekstra silindi.');renderPrices()}}
+});
+
+/* işletme bilgileri */
+function renderBiz(){
+ document.querySelectorAll('[data-kv]').forEach(x=>{x.value=D.kvkk[x.dataset.kv]||''});
+ $('#g-wa').value=D.whatsapp||'';$('#g-ig').value=D.instagram||'';$('#g-fee').value=isNum(D.paketUcreti)?D.paketUcreti:0;$('#g-duyuru').value=D.duyuru||'';
+ $('#subes').innerHTML=D.subeler.map((s,i)=>{
+  const H=Array.isArray(s.saatler)&&s.saatler.length===7?s.saatler:null;
+  const rows=GUN.map((g,d)=>{const x=H?H[d]:['11:00','23:00'];const on=Array.isArray(x);return `<div class="hr"><span>${g}</span><label class="ck" style="min-height:0"><input type="checkbox" data-hd="${i}.${d}" ${on?'checked':''}>Açık</label><input type="time" data-ho="${i}.${d}" value="${on?esc(x[0]):''}" aria-label="${g} açılış" ${on?'':'disabled'}><input type="time" data-hc="${i}.${d}" value="${on?esc(x[1]):''}" aria-label="${g} kapanış" ${on?'':'disabled'}></div>`}).join('');
+  return `<div class="sube"><h3>${esc(s.ad||'Şube')}</h3><div class="g2">
+   <label>Şube adı<input data-s="${i}.ad" value="${esc(s.ad)}" maxlength="60"></label>
+   <label>Telefon<input data-s="${i}.tel" value="${esc(s.tel)}" inputmode="tel" placeholder="0 5xx xxx xx xx" maxlength="20"></label>
+   <label style="grid-column:1/-1">Açık adres<input data-s="${i}.adres" value="${esc(s.adres)}" maxlength="160" placeholder="Mahalle, cadde, no, ilçe / il">${s.adres?'':'<small class="err">Adres boş. Sitede “Konum için harita bağlantısını kullan” yazıyor.</small>'}</label>
+   <label>Google Haritalar arama metni<input data-s="${i}.harita" value="${esc(s.harita)}" maxlength="160"><small>Haritada bu metin aranır.</small></label>
+   <label>Apple Haritalar bağlantısı<input data-s="${i}.apple" value="${esc(s.apple)}" maxlength="200" placeholder="https://maps.apple/p/..."></label>
+  </div>
+  <label class="ck"><input type="checkbox" data-hs="${i}" ${H?'checked':''}>Çalışma saatlerini sitede göster</label>
+  <div class="hours" ${H?'':'hidden'} id="hrs-${i}">${rows}<button type="button" class="btn s" data-hcopy="${i}" style="justify-self:start;margin-top:4px">Pazartesi saatlerini tüm günlere uygula</button><small class="h">Gece yarısından sonra kapanıyorsa kapanışa örneğin 01:00 yaz.</small></div></div>`;
+ }).join('');
+}
+function readHours(i){
+ const H=GUN.map((g,d)=>{const on=$(`[data-hd="${i}.${d}"]`).checked,o=$(`[data-ho="${i}.${d}"]`).value,c=$(`[data-hc="${i}.${d}"]`).value;return on&&o&&c?[o,c]:null});
+ D.subeler[i].saatler=H;
+}
+$('#t-isletme').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='g-wa'){t.value=t.value.replace(/\D/g,'');const ok=/^90\d{10}$/.test(t.value);$('#g-wa-e').hidden=ok||!t.value;if(ok){D.whatsapp=t.value;out('WhatsApp numarası kaydedildi.')}return}
+ if(t.id==='g-ig'){D.instagram=t.value.trim().replace(/^@/,'');out('Instagram kaydedildi.');return}
+ if(t.id==='g-fee'){const v=num(t.value);D.paketUcreti=v==null||!isFinite(v)?0:v;out('Paket ücreti kaydedildi.');return}
+ if(t.id==='g-duyuru'){D.duyuru=t.value;out('Duyuru kaydedildi.');return}
+ if(t.dataset.kv){D.kvkk[t.dataset.kv]=t.value.trim();out('KVKK bilgisi kaydedildi.');return}
+ if(t.dataset.s){const [i,k]=t.dataset.s.split('.');D.subeler[i][k]=t.value.trim();out('Şube bilgisi kaydedildi.');return}
+ if(t.dataset.ho||t.dataset.hc){readHours((t.dataset.ho||t.dataset.hc).split('.')[0]);out('Saatler kaydedildi.')}
+});
+$('#t-isletme').addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.hs){const i=+t.dataset.hs;$('#hrs-'+i).hidden=!t.checked;if(t.checked)readHours(i);else D.subeler[i].saatler=null;out(t.checked?'Saatler sitede gösterilecek.':'Saatler sitede gizlendi.')}
+ if(t.dataset.hd){const [i,d]=t.dataset.hd.split('.');[$(`[data-ho="${i}.${d}"]`),$(`[data-hc="${i}.${d}"]`)].forEach((x,k)=>{x.disabled=!t.checked;if(t.checked&&!x.value)x.value=k?'23:00':'11:00'});readHours(i);out('Saatler kaydedildi.')}
+});
+$('#t-isletme').addEventListener('click',e=>{
+ const b=e.target.closest('[data-hcopy]');if(!b)return;const i=b.dataset.hcopy;
+ const on=$(`[data-hd="${i}.0"]`).checked,o=$(`[data-ho="${i}.0"]`).value,c=$(`[data-hc="${i}.0"]`).value;
+ for(let d=1;d<7;d++){$(`[data-hd="${i}.${d}"]`).checked=on;const a=$(`[data-ho="${i}.${d}"]`),z=$(`[data-hc="${i}.${d}"]`);a.value=o;z.value=c;a.disabled=z.disabled=!on}
+ readHours(i);out('Saatler tüm günlere uygulandı.');
+});
+
+/* kayıt */
+function syncOut(){$('#out').value=JSON.stringify(D,null,1)}
+function out(msg){
+ D.guncelleme=today();syncOut();
+ try{localStorage.setItem(KEY,JSON.stringify(D));const t=new Date();note(`${msg||'Kaydedildi.'} Taslak bu cihazda saklandı (${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}). Yayınlamak için menüyü indir.`,true)}
+ catch(e){note('Bu cihaza kaydedilemedi (fotoğraflar çok büyük olabilir). Sayfayı kapatmadan menüyü indir.')}
+}
+function download(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));
+ a.download='fiyatlar.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ note('fiyatlar.json indirildi. GitHub’daki menu-kontrol reposuna yükle.',true);
+}
+$('#download').onclick=$('#download2').onclick=download;
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(D,null,1));note('Menü verisi kopyalandı.',true)}catch(e){$('#out').closest('details').open=true;$('#out').select();note('Metni seçtim, kopyala de.')}};
+$('#reset').onclick=async()=>{if(await ask('Bu cihazdaki taslak silinsin mi? Yayındaki menüye geri dönülür.','Taslağı sil')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+$('#import').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());if(!j||!Array.isArray(j.urunler)||!Array.isArray(j.kategoriler))throw 0;
+  if(!await ask(`“${f.name}” dosyasındaki menü (${j.urunler.length} ürün) taslağın yerine geçsin mi?`,'Yükle'))return;
+  D=j;fix();init();out('Dosyadan yüklendi.');
+ }catch(err){note('Bu dosya okunamadı. Döner Köşesi’nin fiyatlar.json dosyasını seç.')}
+};
+
+/* ürün düzenleme */
+function variant(o={ad:'',fiyat:null}){
+ $('#options').insertAdjacentHTML('beforeend',`<div class="variant"><label>Ad<input maxlength="24" value="${esc(o.ad)}" placeholder="Örn. 100 gr"></label><label>Fiyat (TL)<input type="number" min="0" step="0.01" inputmode="decimal" value="${o.fiyat??''}"></label><button type="button" aria-label="Seçeneği kaldır">×</button></div>`);
+}
+$('#options').onclick=e=>{if(e.target.tagName==='BUTTON'){if($('#options').childElementCount>1)e.target.parentNode.remove();else $('#ferr').hidden=false,$('#ferr').textContent='En az bir seçenek kalmalı.'}};
+$('#option').onclick=()=>{variant();$('#options').lastElementChild.querySelector('input').focus()};
+function edit(i,cat){
+ index=i;version++;$('#ferr').hidden=true;
+ const p=D.urunler[i]||{id:'',kategori:cat||$('#filter').value||D.kategoriler[0]?.id,secenekler:[{ad:'Porsiyon',fiyat:null}]};
+ $('#title').textContent=i<0?'Yeni ürün':'Ürünü düzenle';
+ $('#name').value=p.ad||'';$('#description').value=p.aciklama||'';
+ render();$('#category').value=p.kategori;
+ $('#ingredients').value=(p.icindekiler||[]).join(', ');
+ $('#active').checked=p.aktif!==false;$('#star').checked=!!p.oneCikan;$('#extra').checked=!!p.ekstra;$('#nopic').checked=!!p.fotoYok;$('#soldout').checked=!!p.tukendi;
+ $('#breads').innerHTML=D.ekmekler.map(b=>`<label class="ck"><input type="checkbox" name="br" value="${esc(b.id)}" ${(p.ekmek||[]).includes(b.id)?'checked':''}>${esc(b.ad)}</label>`).join('');
+ $('#options').replaceChildren();p.secenekler.forEach(variant);
+ photo=p.gorsel;$('#pic').src=src(p.id?p:{id:'yeni-'});$('#del').hidden=i<0;$('#save').disabled=false;
+ $('#editor').showModal();$('#editor').scrollTop=0;
+}
+$('#new').onclick=()=>edit(-1);
+$('#cancel').onclick=()=>$('#editor').close();
+$('#resetImage').onclick=()=>{version++;photo=undefined;$('#save').disabled=false;$('#pic').src=src({id:D.urunler[index]?.id||'yeni-'})};
+$('#image').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const token=++version;$('#save').disabled=true;
+ try{
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>16e6)throw Error();
+  const img=await createImageBitmap(file);
+  if(token!==version){img.close&&img.close();return}
+  const c=document.createElement('canvas'),s=Math.min(img.width,img.height);
+  c.width=c.height=Math.min(s,640);
+  c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,c.width,c.height);
+  img.close&&img.close();
+  photo=c.toDataURL('image/webp',.82);if(!photo.startsWith('data:image/webp'))photo=c.toDataURL('image/jpeg',.82);
+  $('#pic').src=photo;
+ }catch(err){if(token===version){$('#ferr').hidden=false;$('#ferr').textContent='Fotoğraf okunamadı. 16 MB altında JPG, PNG ya da WebP seç.'}}
+ finally{if(token===version)$('#save').disabled=false}
+};
+$('#form').onsubmit=e=>{
+ e.preventDefault();
+ const err=m=>{$('#ferr').hidden=false;$('#ferr').textContent=m};
+ const ad=$('#name').value.trim();if(!ad)return err('Ürün adını yaz.'),$('#name').focus();
+ const secenekler=Array.from($$('#options .variant'),r=>{const [n,v]=r.querySelectorAll('input');return {ad:n.value.trim(),fiyat:num(v.value)}});
+ if(secenekler.some(o=>!o.ad))return err('Her seçeneğe bir ad yaz (örn. 100 gr, Kutu, Porsiyon).');
+ if(new Set(secenekler.map(o=>o.ad)).size!==secenekler.length)return err('Seçenek adları birbirinden farklı olmalı.');
+ const isNew=index<0;
+ const p=isNew?{id:uniq(slug(ad),D.urunler)}:D.urunler[index];
+ const ek=$$('[name=br]:checked').map(x=>x.value);
+ Object.assign(p,{ad,kategori:$('#category').value,aciklama:$('#description').value.trim(),aktif:$('#active').checked,icindekiler:$('#ingredients').value.split(',').map(x=>x.trim()).filter(Boolean),secenekler});
+ if(photo)p.gorsel=photo;else delete p.gorsel;
+ if(ek.length)p.ekmek=ek;else delete p.ekmek;
+ if($('#extra').checked)p.ekstra=true;else delete p.ekstra;
+ if($('#soldout').checked)p.tukendi=true;else delete p.tukendi;
+ if($('#star').checked)p.oneCikan=true;else delete p.oneCikan;
+ if($('#nopic').checked)p.fotoYok=true;else delete p.fotoYok;
+ if(!p.icindekiler.length)delete p.icindekiler;
+ if(isNew)D.urunler.push(p);
+ $('#editor').close();$('#search').value='';render();renderPrices();out(isNew?'Yeni ürün eklendi.':'Ürün kaydedildi.');
+};
+$('#del').onclick=async()=>{
+ const p=D.urunler[index];if(!p)return;
+ $('#editor').close();
+ if(await ask(`“${p.ad}” menüden tamamen silinsin mi? Geçici olarak kaldırmak için silmek yerine gizleyebilirsin.`,'Sil')){D.urunler.splice(index,1);render();renderPrices();out('Ürün silindi.')}
+};
+
+load();
+}
+</script>
+</body>
+</html>

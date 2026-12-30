@@ -1,0 +1,619 @@
+{
+ "guncelleme": "2026-12-15",
+ "whatsapp": "905312172607",
+ "telefon": "0 531 217 26 07",
+ "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
+ "instagram": "donerkosesi",
+ "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir. Fotoğraflar gorseller klasöründen gelir (ürün kimliği.webp). Başka bir dosya kullanmak için ürüne \"gorsel\": \"gorseller/dosya-adi.webp\" yaz.",
+ "ekmekler": [
+  {
+   "id": "lavas",
+   "ad": "Lavaş",
+   "fiyat": 0
+  },
+  {
+   "id": "ucceyrek",
+   "ad": "Üç çeyrek ekmek",
+   "fiyat": 15
+  },
+  {
+   "id": "tam",
+   "ad": "Tam ekmek",
+   "fiyat": 20
+  }
+ ],
+ "ekstralar": [
+  {
+   "id": "lavas",
+   "ad": "Ekstra lavaş",
+   "fiyat": null
+  },
+  {
+   "id": "kasar",
+   "ad": "Ekstra kaşar",
+   "fiyat": null
+  },
+  {
+   "id": "cheddar",
+   "ad": "Ekstra cheddar",
+   "fiyat": null
+  }
+ ],
+ "kategoriler": [
+  {
+   "id": "tavuk",
+   "ad": "Tavuk Döner"
+  },
+  {
+   "id": "et",
+   "ad": "Et Döner"
+  },
+  {
+   "id": "ekmek",
+   "ad": "Ekmek Arası"
+  },
+  {
+   "id": "diger",
+   "ad": "Patso & Patates"
+  },
+  {
+   "id": "icecek",
+   "ad": "İçecekler"
+  },
+  {
+   "id": "tatli",
+   "ad": "Tatlı"
+  }
+ ],
+ "urunler": [
+  {
+   "id": "hatay",
+   "kategori": "tavuk",
+   "ad": "Hatay Usulü Tavuk Döner",
+   "aciklama": "Meşhur tarifimiz. Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.",
+   "oneCikan": true,
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": 160
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 180
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 220
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": null
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Turşu",
+    "Sarımsaklı mayonez",
+    "Domates sos"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "zurna",
+   "kategori": "tavuk",
+   "ad": "Zurna Dürüm",
+   "aciklama": "Uzun lavaşta bol döner. Marul, patates, turşu, sarımsaklı mayonez, domates sos.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "150 gr",
+     "fiyat": 320
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": 370
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Turşu",
+    "Sarımsaklı mayonez",
+    "Domates sos"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "ranch",
+   "kategori": "tavuk",
+   "ad": "Ranch Soslu Tavuk Döner",
+   "aciklama": "Marul, patates ve ranch sos ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": 180
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 200
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 240
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": null
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Ranch sos"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "burger",
+   "kategori": "tavuk",
+   "ad": "Burger Soslu Tavuk Döner",
+   "aciklama": "Marul, patates ve burger sos ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": 180
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 200
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 240
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": null
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Burger sos"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "barbeku",
+   "kategori": "tavuk",
+   "ad": "Barbekü Soslu Tavuk Döner",
+   "aciklama": "Marul, patates ve barbekü sos ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": 180
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 200
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 240
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": null
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Barbekü sos"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "pilav-tavuk",
+   "kategori": "tavuk",
+   "ad": "Pilav Üstü Tavuk Döner",
+   "aciklama": "Pilav üstünde tavuk döner; marul, patates, turşu ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": null
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 260
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 310
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": 375
+    }
+   ],
+   "icindekiler": [
+    "Marul",
+    "Patates",
+    "Turşu"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "et-doner",
+   "kategori": "et",
+   "ad": "Et Döner",
+   "aciklama": "Domates, marul ve soğan ile. Lavaşta ya da ekmek arası.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "100 gr",
+     "fiyat": 325
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 375
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": 600
+    }
+   ],
+   "icindekiler": [
+    "Domates",
+    "Marul",
+    "Soğan"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "iskender",
+   "kategori": "et",
+   "ad": "Et İskender",
+   "aciklama": "",
+   "aktif": false,
+   "secenekler": [
+    {
+     "ad": "100 gr",
+     "fiyat": 500
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 650
+    }
+   ],
+   "icindekiler": []
+  },
+  {
+   "id": "pilav-et",
+   "kategori": "et",
+   "ad": "Pilav Üstü Et Döner",
+   "aciklama": "Pilav üstünde et döner; domates, soğan ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "100 gr",
+     "fiyat": 425
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 500
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": 680
+    }
+   ],
+   "icindekiler": [
+    "Domates",
+    "Soğan"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "klasik",
+   "kategori": "ekmek",
+   "ad": "Klasik Döner",
+   "aciklama": "Ekmek arası klasik: ketçap, mayonez, domates, marul, soğan.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "70 gr",
+     "fiyat": 160
+    },
+    {
+     "ad": "100 gr",
+     "fiyat": 180
+    },
+    {
+     "ad": "150 gr",
+     "fiyat": 220
+    },
+    {
+     "ad": "200 gr",
+     "fiyat": null
+    }
+   ],
+   "icindekiler": [
+    "Ketçap",
+    "Mayonez",
+    "Domates",
+    "Marul",
+    "Soğan"
+   ],
+   "ekmek": [
+    "ucceyrek",
+    "tam"
+   ],
+   "ekstra": true
+  },
+  {
+   "id": "patso",
+   "kategori": "diger",
+   "ad": "Patso Dürüm",
+   "aciklama": "Patates, turşu ve ketçap ile.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Porsiyon",
+     "fiyat": 130
+    }
+   ],
+   "icindekiler": [
+    "Patates",
+    "Turşu",
+    "Ketçap"
+   ],
+   "ekmek": [
+    "lavas",
+    "ucceyrek",
+    "tam"
+   ]
+  },
+  {
+   "id": "patates",
+   "kategori": "diger",
+   "ad": "Patates Kızartması",
+   "aciklama": "Porsiyon ya da baharatlı.",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Porsiyon",
+     "fiyat": 100
+    },
+    {
+     "ad": "Baharatlı",
+     "fiyat": 110
+    }
+   ]
+  },
+  {
+   "id": "pepsi",
+   "kategori": "icecek",
+   "ad": "Pepsi",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Kutu",
+     "fiyat": 70
+    },
+    {
+     "ad": "1 L",
+     "fiyat": 100
+    },
+    {
+     "ad": "2,5 L",
+     "fiyat": 120
+    }
+   ]
+  },
+  {
+   "id": "pepsi-max",
+   "kategori": "icecek",
+   "ad": "Pepsi Max",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Kutu",
+     "fiyat": 70
+    },
+    {
+     "ad": "1 L",
+     "fiyat": null
+    }
+   ]
+  },
+  {
+   "id": "lipton",
+   "kategori": "icecek",
+   "ad": "Lipton Ice Tea",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Kutu",
+     "fiyat": 70
+    }
+   ]
+  },
+  {
+   "id": "yedigun",
+   "kategori": "icecek",
+   "ad": "Yedigün",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Kutu",
+     "fiyat": 70
+    }
+   ]
+  },
+  {
+   "id": "uludag",
+   "kategori": "icecek",
+   "ad": "Uludağ Gazoz",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Şişe",
+     "fiyat": null
+    }
+   ]
+  },
+  {
+   "id": "ayran",
+   "kategori": "icecek",
+   "ad": "Ayran",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Küçük",
+     "fiyat": 25
+    },
+    {
+     "ad": "Büyük",
+     "fiyat": 40
+    }
+   ]
+  },
+  {
+   "id": "salgam",
+   "kategori": "icecek",
+   "ad": "Şalgam",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Bardak",
+     "fiyat": 45
+    }
+   ]
+  },
+  {
+   "id": "limonata",
+   "kategori": "icecek",
+   "ad": "Limonata",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Bardak",
+     "fiyat": 50
+    },
+    {
+     "ad": "1 L",
+     "fiyat": 90
+    }
+   ]
+  },
+  {
+   "id": "soda",
+   "kategori": "icecek",
+   "ad": "Soda",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Şişe",
+     "fiyat": 40
+    }
+   ]
+  },
+  {
+   "id": "su",
+   "kategori": "icecek",
+   "ad": "Su",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Şişe",
+     "fiyat": 20
+    }
+   ]
+  },
+  {
+   "id": "tatlim",
+   "kategori": "tatli",
+   "ad": "Sütaş Tatlım",
+   "aciklama": "",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Adet",
+     "fiyat": 40
+    }
+   ]
+  },
+  {
+   "id": "sutlac",
+   "kategori": "tatli",
+   "ad": "Fırın Sütlaç",
+   "aktif": false,
+   "secenekler": [
+    {
+     "ad": "Adet",
+     "fiyat": null
+    }
+   ]
+  }
+ ],
+ "subeler": [
+  {
+   "ad": "Kuzeyyaka Şubesi",
+   "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
+   "apple": "https://maps.apple/p/CcU68qf-jbMidF",
+   "harita": "Kuzeyyaka Mahallesi Göksu Caddesi No:73/A Kepez Antalya",
+   "tel": "0 531 217 26 07"
+  },
+  {
+   "ad": "Dokuma Şubesi",
+   "adres": "",
+   "apple": "https://maps.apple/p/6yvw-GYemh874~",
+   "harita": "Döner Köşesi Dokuma Antalya",
+   "tel": "0 531 468 51 96"
+  }
+ ],
+ "paketUcreti": 0,
+ "duyuru": "21:45'e kadar açığız..",
+ "kvkk": {
+  "unvan": "",
+  "adres": "",
+  "eposta": "",
+  "kep": "",
+  "vergi": "",
+  "mersis": "",
+  "saklama": "",
+  "tarih": ""
+ }
+}
